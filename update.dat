@@ -1,7 +1,20 @@
-Sigma Pro 1.0.1
-https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll
-SigmaLib.dll
-https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME64.dll
-SigmaIME64.dll
-https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME32.dll
-SigmaIME32.dll
+{
+  "version": "Sigma Pro 1.0.0",
+  "files": [
+    {
+      "name": "SigmaLib.dll",
+      "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll",
+      "sha256": "1c581e0d8fd998327a9647740de3a91016771c9b90973a4a0fc71c5bb596e1e3"
+    },
+    {
+      "name": "SigmaIME64.dll",
+      "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME64.dll",
+      "sha256": "c380b9e1ac748cd63c164de3466d0274b92384ef0c29552077af15cf020b0ffc"
+    },
+    {
+      "name": "SigmaIME32.dll",
+      "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME32.dll",
+      "sha256": "483d1d6886e068df9d108008b972f0d7feb2b649c95cce36527f0a4cf348f507"
+    }
+  ]
+}
