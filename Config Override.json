@@ -1,0 +1,65 @@
+{
+  "3dsmax": {
+    "configClass": {
+      "Label": {
+        "hasFloatingIME": true
+      }
+    }
+  },
+  "acad": {
+    "configClass": {
+      "ComboBox": {
+        "hasFloatingIME": true
+      },
+      "ListBox": {
+        "hasFloatingIME": true
+      },
+      "RichEdit20A": {
+        "modeClipboard": 1
+      }
+    }
+  },
+  "explorer": {
+    "configClass": {
+      "DirectUIHWND": {
+        "hasFloatingIME": true
+      },
+      "SysListView32": {
+        "hasFloatingIME": true
+      },
+      "SysTreeView32": {
+        "hasFloatingIME": true
+      }
+    }
+  },
+  "g8ver2020": {
+    "configClass": {
+      "WindowsForms10.Window.8.app.": {
+        "hasFloatingIME": true
+      }
+    }
+  },
+  "photoshop": {
+    "configClass": {
+      "DirectUIHWND": {
+        "hasFloatingIME": true
+      },
+      "Photoshop": {
+        "hasFloatingIME": true
+      },
+      "PSFloatC": {
+        "hasFloatingIME": true
+      },
+      "PSViewC": {
+        "hasFloatingIME": true
+      }
+    }
+  },
+  "putty": {
+    "modeSendInput": 1,
+    "modeClipboard": 1
+  },
+  "sketchup": {
+    "modeSendInput": 1
+  }
+}
