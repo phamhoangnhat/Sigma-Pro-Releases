@@ -1,20 +1,25 @@
 {
-  "version": "Sigma Pro 1.0.0",
+  "version": "Sigma Pro 1.0.1",
   "files": [
     {
       "name": "SigmaLib.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll",
-      "sha256": "f5b0ac9778b79ba6338d4065d755ef286cc47837020229b7e3eed6fa0aa8e411"
+      "sha256": "715e1f62290babbfa4dceae216d4bfa224e2ef3f531f737a656f77d36e54d5d8"
     },
     {
       "name": "SigmaIME64.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME64.dll",
-      "sha256": "c380b9e1ac748cd63c164de3466d0274b92384ef0c29552077af15cf020b0ffc"
+      "sha256": "2b965c700831f38ba4b2f6c12389f4d7e0534ae5a30fccb360f8cb72ea37c381"
     },
     {
       "name": "SigmaIME32.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME32.dll",
-      "sha256": "483d1d6886e068df9d108008b972f0d7feb2b649c95cce36527f0a4cf348f507"
+      "sha256": "eada9d81de966351d5377389085cf258594f07d935bd8731cfe1ff3c03bf10f4"
+    },
+    {
+      "name": "Config Override.json",
+      "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/Config%20Override.json",
+      "sha256": "6e5efc8d00e43b922161b7bf5c9bf8ee39d95865c9a3613fb0d96645fed3a5b7"
     }
   ]
 }
