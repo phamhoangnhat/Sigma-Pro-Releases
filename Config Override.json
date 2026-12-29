@@ -11,9 +11,6 @@
       "ComboBox": {
         "hasFloatingIME": true
       },
-      "HwndWrapper": {
-        "modeSendInput": 1
-      },
       "ListBox": {
         "hasFloatingIME": true
       },
