@@ -1,10 +1,10 @@
 {
-  "version": "Sigma Pro 1.0.2",
+  "version": "Sigma Pro 1.0.3",
   "files": [
     {
       "name": "SigmaLib.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll",
-      "sha256": "50b3119748802bb53fcc9be22f3abe16505516c6fe3f4bef48be3bbc16f78eb1"
+      "sha256": "3279dcdbf0fbc063c00d812dd5531ae69db60982448ba7303d06c72363b33fa1"
     },
     {
       "name": "SigmaIME64.dll",
