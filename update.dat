@@ -1,10 +1,10 @@
 {
-  "version": "Sigma Pro 1.0.3",
+  "version": "Sigma Pro 1.0.4",
   "files": [
     {
       "name": "SigmaLib.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll",
-      "sha256": "3279dcdbf0fbc063c00d812dd5531ae69db60982448ba7303d06c72363b33fa1"
+      "sha256": "435968a8252aea53270f96631eafaf4af4482f1b9919042d1fdac76d317e54d8"
     },
     {
       "name": "SigmaIME64.dll",
@@ -19,7 +19,7 @@
     {
       "name": "Config Override.json",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/Config%20Override.json",
-      "sha256": "6e5efc8d00e43b922161b7bf5c9bf8ee39d95865c9a3613fb0d96645fed3a5b7"
+      "sha256": "9a31825ff7745fe09dc1ef25d14b49161feaf1a254d499b3be61212217aadd41"
     }
   ]
 }
