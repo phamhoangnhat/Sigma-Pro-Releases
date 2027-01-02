@@ -64,7 +64,7 @@
 
     html, body {
       min-height: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       font-family: var(--font);
       font-size: 14px;
       font-weight: 300;
@@ -3124,18 +3124,18 @@
       content: "";
       position: absolute;
       top: -30%;
-      left: -65%;
+      left: 0;
       width: 45%;
       height: 160%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: skewX(-24deg);
+      transform: translateX(-160%) skewX(-24deg);
       animation: sheenSweep 3.8s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes sheenSweep {
-      0%, 58% { left: -65%; opacity: 0; }
+      0%, 58% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
       68% { opacity: 1; }
-      100% { left: 135%; opacity: 0; }
+      100% { transform: translateX(340%) skewX(-24deg); opacity: 0; }
     }
     .dl-btn-big:hover {
       transform: translateY(-2px);
@@ -3856,11 +3856,15 @@
       .smooth-caption { min-height: 60px; }
     }
 
-    /* Điện thoại & Thiết bị cảm ứng: Tối ưu mạnh bộ nhớ GPU di động — HẾT NHÁY 100% trên iOS Safari & Android Chrome */
+    /* Điện thoại & Thiết bị cảm ứng: Tối ưu triệt để GPU di động — HẾT NHÁY & CUỘN 120HZ CỰC MƯỢT trên iOS Safari & Android Chrome */
     @media (max-width: 880px), (pointer: coarse) {
       .bg-aurora {
+        position: fixed;
+        inset: 0;
         height: 100lvh;
         min-height: 100vh;
+        contain: layout paint;
+        isolation: auto;
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
         transform: translateZ(0);
@@ -3877,42 +3881,72 @@
       .ethereal-meteor {
         display: none !important;
       }
-      .aurora-veil {
+      /* Giữ nền đa sắc tĩnh trên điện thoại — không tranh chấp GPU với trình cuộn cảm ứng, triệt tiêu 100% nháy tile */
+      .aurora-veil,
+      .bg-sphere,
+      .bg-bubble,
+      .shimmer-mote,
+      .shimmer-star,
+      .vn-glyph {
+        animation: none !important;
         mix-blend-mode: normal !important;
-        will-change: auto;
+        will-change: auto !important;
       }
       .aurora-veil.v1 {
         width: 440px; height: 380px;
         top: -120px; left: -100px;
-        opacity: 0.72;
-        animation-duration: 22s;
+        opacity: 0.78;
       }
       .aurora-veil.v2 {
         width: 420px; height: 360px;
         bottom: -100px; right: -100px; top: auto;
-        opacity: 0.68;
-        animation-duration: 26s;
+        opacity: 0.72;
       }
-      .bg-sphere, .bg-bubble, .shimmer-mote, .shimmer-star, .vn-glyph, .dl-feat-card, .dl-step-tile {
-        will-change: auto;
+      .bg-bubble { opacity: 0.34; }
+      .shimmer-star { opacity: 0.45; }
+      .vn-glyph { opacity: 0.75; }
+      .dl-feat-card, .dl-step-tile {
+        will-change: auto !important;
+      }
+      /* Tắt các animation hay gây nháy repaint trên Safari iOS (background-clip:text, conic mask, shimmer) */
+      .dl-hero-title {
+        animation: none !important;
+        background-position: 0% 50%;
+      }
+      .dl-btn-big::before,
+      .stage-card::after,
+      .dl-hero::after,
+      .hero-sonar {
+        display: none !important;
       }
       .conic-rim {
         animation: none !important;
-        opacity: 0.42;
+        opacity: 0.36;
       }
       .hero-emblem-glow {
         mix-blend-mode: normal;
-        animation: none;
-        opacity: 0.82;
+        animation: none !important;
+        opacity: 0.80;
       }
-      .top-bar, .mobile-breadcrumb {
+      .dial-spark, .hero-emblem-core {
+        animation: none !important;
+      }
+      /* Gỡ toàn bộ backdrop-filter trên mobile (cả sidebar & backdrop) để cuộn mượt không chớp */
+      .top-bar, .mobile-breadcrumb, .sidebar, .sidebar-backdrop {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(13, 21, 38, 0.94) !important;
+      }
+      .top-bar, .mobile-breadcrumb {
+        background: rgba(13, 21, 38, 0.96) !important;
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
       }
-      .stage-card::after, .dl-hero::after { display: none; }
+      .sidebar {
+        background: rgba(11, 18, 34, 0.98) !important;
+      }
+      .page-section {
+        animation: none !important;
+      }
     }
 
     /* Thiết bị cảm ứng: mở rộng vùng chạm cho thanh timeline & nút con */
@@ -7595,6 +7629,7 @@
     function triggerStaggerReveal(secEl) {
       if (!secEl) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if ((window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth <= 880) return;
       const items = secEl.querySelectorAll(".dl-hero, .dl-feat-card, .dl-step-tile, .stage-card, .info-card, .scope-card, .rel-card, .card-spotlight, .author-hero");
       items.forEach((el, i) => {
         el.classList.remove("stagger-in");
@@ -7990,7 +8025,8 @@
       });
 
       document.addEventListener("pointerdown", (e) => {
-        if (reducedMotion) return;
+        // Chỉ tạo sóng nước khi kích chuột trên Desktop (chạm ngón tay trên điện thoại không chèn node fixed vào body gây nháy!)
+        if (reducedMotion || e.pointerType !== "mouse") return;
         const rip = document.createElement("span");
         rip.className = "click-ripple";
         rip.style.left = `${e.clientX}px`;
