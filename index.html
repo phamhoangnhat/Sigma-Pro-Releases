@@ -3668,6 +3668,9 @@
       .top-live-pill .live-extra { display: none; }
       .top-live-pill { padding: 5px 10px; font-size: 11px; }
     }
+    @media (max-width: 410px) {
+      .top-live-pill { display: none !important; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .aurora-tide, .aurora-veil, .aurora-ribbon, .bg-orbit-ring, .bg-sphere, .bg-bubble, .vn-glyph, .shimmer-mote, .shimmer-star, .ethereal-meteor, .click-ripple, .stagger-in, .conic-rim, .top-live-dot, .stage-card::after, .dl-hero::after, .hero-orbit-outer, .hero-orbit-mid, .hero-orbit-inner, .hero-sonar, .hero-emblem-core, .dial-spark, .dl-hero-title, .dl-btn-big::before { animation: none !important; }
@@ -3851,6 +3854,65 @@
       .card-hk-bar { flex-wrap: wrap; }
       .stage-pill { font-size: 9.5px; padding: 2px 6px; }
       .smooth-caption { min-height: 60px; }
+    }
+
+    /* Điện thoại & Thiết bị cảm ứng: Tối ưu mạnh bộ nhớ GPU di động — HẾT NHÁY 100% trên iOS Safari & Android Chrome */
+    @media (max-width: 880px), (pointer: coarse) {
+      .bg-aurora {
+        height: 100lvh;
+        min-height: 100vh;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: translateZ(0);
+      }
+      .aurora-tide,
+      .aurora-ribbon,
+      .bg-orbit-ring,
+      .bg-grain,
+      .aurora-veil.v3,
+      .aurora-veil.v4,
+      .aurora-veil.v5,
+      .bg-sphere.s3,
+      .bg-sphere.s4,
+      .ethereal-meteor {
+        display: none !important;
+      }
+      .aurora-veil {
+        mix-blend-mode: normal !important;
+        will-change: auto;
+      }
+      .aurora-veil.v1 {
+        width: 440px; height: 380px;
+        top: -120px; left: -100px;
+        opacity: 0.72;
+        animation-duration: 22s;
+      }
+      .aurora-veil.v2 {
+        width: 420px; height: 360px;
+        bottom: -100px; right: -100px; top: auto;
+        opacity: 0.68;
+        animation-duration: 26s;
+      }
+      .bg-sphere, .bg-bubble, .shimmer-mote, .shimmer-star, .vn-glyph, .dl-feat-card, .dl-step-tile {
+        will-change: auto;
+      }
+      .conic-rim {
+        animation: none !important;
+        opacity: 0.42;
+      }
+      .hero-emblem-glow {
+        mix-blend-mode: normal;
+        animation: none;
+        opacity: 0.82;
+      }
+      .top-bar, .mobile-breadcrumb {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(13, 21, 38, 0.94) !important;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+      .stage-card::after, .dl-hero::after { display: none; }
     }
 
     /* Thiết bị cảm ứng: mở rộng vùng chạm cho thanh timeline & nút con */
@@ -7721,6 +7783,9 @@
     function scheduleNextThemeMorph() {
       clearTimeout(themeCycleTimer);
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // Trên điện thoại không spam đổi biến CSS :root 30fps (tránh nháy repaint toàn trang trên Safari/Chrome mobile)
+      const isMobileLike = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth <= 880;
+      if (isMobileLike) return;
       themeCycleTimer = setTimeout(() => {
         if (!document.hidden) {
           morphToTheme((activeThemeIdx + 1) % SIGMA_THEME_ORDER.length, 3800);
@@ -7742,10 +7807,11 @@
     // Chặn bôi đen chọn chữ toàn trang để trải nghiệm mượt như app
     document.addEventListener("selectstart", (e) => e.preventDefault());
 
-    // Hiệu ứng lung linh huyền ảo 60fps: 16 bong bóng kính, 20 đom đóm sáng, 24 ngôi sao lấp lánh & 3 sao băng nhẹ
+    // Hiệu ứng lung linh huyền ảo 60fps: tự tinh gọn số lượng hạt trên điện thoại để chống tràn VRAM gây nháy màn hình
     (function initShimmerMotes() {
       const field = document.getElementById("shimmerField");
       if (!field) return;
+      const isMobileLike = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth <= 880;
       const bubbleColors = ["42,200,208", "100,178,255", "168,148,255", "92,235,240", "242,162,182"];
       const bubbles = [
         [4,  62, 62, 27, 0.0,  16, 0], [11, 20, 32, 23, 3.2, -12, 1],
@@ -7757,7 +7823,7 @@
         [8,  38, 18, 19, 7.0,  9,  3], [22, 68, 24, 25, 3.9, -11, 2],
         [70, 36, 18, 21, 5.8,  10, 1], [88, 12, 34, 28, 0.5, -13, 0]
       ];
-      bubbles.forEach(([x, y, sz, dur, delay, dx, ci]) => {
+      (isMobileLike ? bubbles.slice(0, 6) : bubbles).forEach(([x, y, sz, dur, delay, dx, ci]) => {
         const b = document.createElement("span");
         b.className = "bg-bubble";
         b.style.cssText = `left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;--bdur:${dur}s;--bdelay:${delay}s;--bx:${dx}px;--bcol:${bubbleColors[ci % bubbleColors.length]};`;
@@ -7777,7 +7843,7 @@
         [68, 10, 3, 8.8, 5.0, 6, 0],  [78, 86, 4, 10.3, 2.4, -7, 3],
         [85, 40, 3.5, 9.7, 3.8, 8, 1],[92, 76, 4, 11.0, 0.4, -6, 0]
       ];
-      motes.forEach(([x, y, sz, dur, delay, mx, ci]) => {
+      (isMobileLike ? motes.slice(0, 6) : motes).forEach(([x, y, sz, dur, delay, mx, ci]) => {
         const m = document.createElement("span");
         m.className = "shimmer-mote";
         m.style.cssText = `left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;--dur:${dur}s;--delay:${delay}s;--mx:${mx}px;--mcol:${moteColors[ci % moteColors.length]};`;
@@ -7800,7 +7866,7 @@
         [58, 94, 9, 8.1, 1.1, 1],  [75, 92, 8, 7.4, 2.8, 3],
         [93, 14, 10, 6.9, 3.2, 0], [3, 42, 10, 8.5, 1.4, 2]
       ];
-      stars.forEach(([x, y, sz, dur, delay, ci], idx) => {
+      (isMobileLike ? stars.slice(0, 8) : stars).forEach(([x, y, sz, dur, delay, ci], idx) => {
         const s = document.createElement("span");
         s.className = "shimmer-star";
         s.textContent = starGlyphs[idx % starGlyphs.length];
@@ -7808,20 +7874,22 @@
         field.appendChild(s);
       });
 
-      // 3 dải sao băng cực mảnh lướt nhẹ ngang nền sâu theo chu kỳ chậm
-      const meteors = [
-        [10, 10, 120, 15, 1.5],
-        [58, 6,  105, 19, 7.2],
-        [24, 52, 95,  23, 13.0]
-      ];
-      meteors.forEach(([x, y, len, dur, delay]) => {
-        const mt = document.createElement("span");
-        mt.className = "ethereal-meteor";
-        mt.style.cssText = `left:${x}%;top:${y}%;--mlen:${len}px;--mdur:${dur}s;--mdelay:${delay}s;`;
-        field.appendChild(mt);
-      });
+      // 3 dải sao băng cực mảnh lướt nhẹ ngang nền sâu (chỉ tạo trên Desktop)
+      if (!isMobileLike) {
+        const meteors = [
+          [10, 10, 120, 15, 1.5],
+          [58, 6,  105, 19, 7.2],
+          [24, 52, 95,  23, 13.0]
+        ];
+        meteors.forEach(([x, y, len, dur, delay]) => {
+          const mt = document.createElement("span");
+          mt.className = "ethereal-meteor";
+          mt.style.cssText = `left:${x}%;top:${y}%;--mlen:${len}px;--mdur:${dur}s;--mdelay:${delay}s;`;
+          field.appendChild(mt);
+        });
+      }
 
-      // 7 ký tự Tiếng Việt có dấu trôi mờ nghệ thuật ở nền sâu (bản sắc StatusUi của Sigma Pro)
+      // Ký tự Tiếng Việt có dấu trôi mờ nghệ thuật ở nền sâu
       const vnGlyphs = [
         ["ă", 3,  16, 86,  38, 0.0,  14, -7,  4],
         ["ê", 88, 12, 98,  42, 3.2, -16,  6, -5],
@@ -7831,7 +7899,7 @@
         ["â", 24, 8,  68,  36, 4.6, -12,  5, -6],
         ["ô", 72, 86, 82,  41, 6.1,  14, -6,  4]
       ];
-      vnGlyphs.forEach(([ch, x, y, sz, dur, delay, dx, r1, r2]) => {
+      (isMobileLike ? vnGlyphs.slice(0, 4) : vnGlyphs).forEach(([ch, x, y, sz, dur, delay, dx, r1, r2]) => {
         const g = document.createElement("span");
         g.className = "vn-glyph";
         g.textContent = ch;
@@ -8165,11 +8233,16 @@
     });
 
     let resizeTimer = null;
+    let lastViewportWidth = window.innerWidth;
     function handleViewportResize() {
-      fitAnimatedStages();
-      syncNavSlidingPill(true);
       refreshMaxScrollY();
       updateTopScrollGlow();
+      // Trên điện thoại khi thanh địa chỉ ẩn/hiện lúc cuộn chỉ đổi innerHeight, KHÔNG vẽ lại sân khấu để tránh nháy màn hình
+      if (window.innerWidth === lastViewportWidth) return;
+      lastViewportWidth = window.innerWidth;
+
+      fitAnimatedStages();
+      syncNavSlidingPill(true);
       if (window.innerWidth > 880 && sidebarEl.classList.contains("mobile-open")) {
         setMobileDrawer(false);
       }
