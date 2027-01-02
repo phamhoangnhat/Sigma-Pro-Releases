@@ -1,20 +1,20 @@
 {
-  "version": "Sigma Pro 1.1.3",
+  "version": "Sigma Pro 1.1.4",
   "files": [
     {
       "name": "Sigma.exe",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/Sigma.exe",
-      "sha256": "5683db70ddab39810a028b6c1ed40fddb23a01e6ab017ca85c3c3d3a08dec0e1"
+      "sha256": "acbb5a765de4cd42dde759ebcc51d6e3be4d5fba7bf766a02879b7df508ae728"
     },
     {
       "name": "SigmaLib.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaLib.dll",
-      "sha256": "0820346b05fcbbe37420cc779d046f7d413a5386e5f9fdc3c6c7816e770dd130"
+      "sha256": "afd0c59a68837e9aad9fc8aa18f02f1d7d05ae339854722353a465f127c8c57a"
     },
     {
       "name": "SigmaIME64.dll",
       "url": "https://raw.githubusercontent.com/phamhoangnhat/Sigma-Pro-Releases/main/SigmaIME64.dll",
-      "sha256": "65797fb6dee510cf96701b20ca137be92a345452912cead5fea1931fdac64e8e"
+      "sha256": "7da29e6c4a7e4db9ff9bf5bba32ce51df08950ce25d9eb6412fc093a1a817515"
     },
     {
       "name": "SigmaIME32.dll",
